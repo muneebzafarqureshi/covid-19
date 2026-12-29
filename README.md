@@ -2,6 +2,8 @@
 
 A React dashboard of COVID-19 cases, recoveries and deaths, worldwide and by country, from January 2020 to March 2023.
 
+**[Open the live app](https://muneebzafarqureshi.github.io/covid-19/)**
+
 ![COVID-19 Tracker showing global totals and a chart of cases and deaths over time](docs/screenshot.png)
 
 ## Features

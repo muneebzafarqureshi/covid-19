@@ -57,7 +57,7 @@ Then open the address that Vite prints, usually http://localhost:5173.
 
 ## Deployment
 
-GitHub Actions audits, lints, tests and builds every pull request. Pushes to `master` are also deployed to [Surge](https://surge.sh/), which needs a `SURGE_TOKEN` repository secret.
+GitHub Actions audits, lints, tests and builds every pull request. Pushes to `master` are also deployed to GitHub Pages. For that, set **Settings → Pages → Source** to **GitHub Actions** once.
 
 ## Author
 

@@ -1,50 +1,13 @@
-import axios from 'axios';
-
-const url = 'https://covid19.mathdro.id/api';
+// The live API this app used (covid19.mathdro.id) is offline, so the figures
+// come from a saved copy of the dataset it was built on. See the README.
+import dataset from '../data/covid19.json';
 
 export const fetchData = async (country) => {
-        let changeableUrl = url;
+  const { confirmed, recovered, deaths } = country ? dataset.countries[country] : dataset.global;
+  return { confirmed, recovered, deaths, lastUpdate: dataset.lastUpdate };
+};
 
-        if(country){
-                changeableUrl = `${url}/countries/${country}`
+export const fetchDailyData = async () =>
+  dataset.daily.map(([date, confirmed, deaths]) => ({ date, confirmed, deaths }));
 
-        }
-
-try {
-        const { data: {confirmed, recovered, deaths, lastUpdate } } = await axios.get(changeableUrl);
-
-        return { confirmed, recovered, deaths, lastUpdate };
-}
- catch (error) {   
-         console.log(error);
-}
-
-}
-
-
-export const fetchDailyData = async ()=>{
-        try {
-                const {data} = await axios.get(`${url}/daily`);
-                
-                const modifiedData = data.map((dailyData) => ({
-                        confirmed: dailyData.confirmed.total,
-                        deaths: dailyData.deaths.total,
-                        date: dailyData.reportDate 
-                }));
-
-        return modifiedData;
-
-        } catch (error) {
-          console.log(error)      
-        }
-}
-
-export const fetchCountries = async () => {
-        try {
-                const {data: {countries}} = await axios.get(`${url}/countries`);
-                return countries.map((country)=> country.name);
-        } catch (error) {
-          console.log(error)      
-        }
-         
- }
+export const fetchCountries = async () => Object.keys(dataset.countries);

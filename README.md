@@ -1,68 +1,64 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# COVID-19 Tracker
 
-## Available Scripts
+A React dashboard of COVID-19 cases, recoveries and deaths, worldwide and by country, from January 2020 to March 2023.
 
-In the project directory, you can run:
+![COVID-19 Tracker showing global totals and a chart of cases and deaths over time](docs/screenshot.png)
 
-### `yarn start`
+## Features
 
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- Global totals for confirmed cases, recoveries and deaths
+- A chart of worldwide cases and deaths over time
+- Totals and a bar chart for each country or region
 
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
+## Data
 
-### `yarn test`
+The app first used the live API at `covid19.mathdro.id`, which is now offline. It now uses a saved copy of the data that API was built on, so it needs no server:
 
-Launches the test runner in the interactive watch mode.<br />
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+> COVID-19 Data Repository by the Center for Systems Science and Engineering (CSSE) at Johns Hopkins University, https://github.com/CSSEGISandData/COVID-19, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Provinces are added together to give country totals.
 
-### `yarn build`
+Things to know about the figures:
 
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- They are historical. The source stopped collecting data on 10 March 2023.
+- Recoveries stopped being reported earlier, by 4 August 2021 at the latest, so each figure shows its own date. The global recovery total leaves out countries that had already stopped, including the US.
+- A few entries are not countries, such as cruise ships and the Olympic Games. They are kept as they appear in the source.
 
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
+`npm run build:data` rebuilds `src/data/covid19.json` from the source.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Built with
 
-### `yarn eject`
+- [React 19](https://react.dev/) and [Vite](https://vite.dev/)
+- [Material UI](https://mui.com/) for the interface
+- [Chart.js](https://www.chartjs.org/) with [react-chartjs-2](https://react-chartjs-2.js.org/) for charts
+- [Vitest](https://vitest.dev/), [Testing Library](https://testing-library.com/) and [ESLint](https://eslint.org/) for checks
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## Getting started
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+You need [Node.js](https://nodejs.org/) 24.15 or later (22.22.2 or later on the 22.x line also works).
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+```bash
+git clone https://github.com/muneebzafarqureshi/covid-19.git
+cd covid-19
+npm install
+npm run dev
+```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+Then open the address that Vite prints, usually http://localhost:5173.
 
-## Learn More
+## Scripts
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+| Command              | What it does                             |
+| -------------------- | ---------------------------------------- |
+| `npm run dev`        | Starts the development server            |
+| `npm run build`      | Builds the app for production in `dist/` |
+| `npm run preview`    | Serves the production build locally      |
+| `npm test`           | Runs the tests                           |
+| `npm run lint`       | Checks the code with ESLint              |
+| `npm run build:data` | Rebuilds the saved dataset               |
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Deployment
 
-### Code Splitting
+GitHub Actions audits, lints, tests and builds every pull request. Pushes to `master` are also deployed to [Surge](https://surge.sh/), which needs a `SURGE_TOKEN` repository secret.
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
+## Author
 
-### Analyzing the Bundle Size
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
-
-### Making a Progressive Web App
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
-
-### Advanced Configuration
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
-
-### Deployment
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
-
-### `yarn build` fails to minify
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+[Muneeb Zafar Qureshi](https://github.com/muneebzafarqureshi)
